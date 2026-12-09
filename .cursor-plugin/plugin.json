@@ -1,0 +1,10 @@
+{
+  "author": { "name": "Redo", "url": "https://redo.com" },
+  "description": "Manage returns, analytics and the rest of your Redo store from Cursor.",
+  "displayName": "Redo",
+  "license": "MIT",
+  "mcpServers": "./mcp.json",
+  "name": "redo",
+  "skills": "./skills/",
+  "version": "0.1.1"
+}
