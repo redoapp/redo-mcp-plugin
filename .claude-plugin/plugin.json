@@ -1,0 +1,12 @@
+{
+  "author": { "name": "Redo", "url": "https://redo.com" },
+  "description": "Manage returns, analytics and the rest of your Redo store from Claude.",
+  "displayName": "Redo",
+  "homepage": "https://developers.redo.com/docs/mcp-server/introduction",
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "name": "redo",
+  "privacyPolicyUrl": "https://www.getredo.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.getredo.com/terms-conditions",
+  "version": "0.1.1"
+}
