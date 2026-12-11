@@ -5,17 +5,88 @@
   "extensions": {
     "com.openai": {
       "interface": {
+        "capabilities": [
+          "Process, approve, close and reopen returns",
+          "Return rates, refunds and exchanges",
+          "Top returned products and variants",
+          "Build, save, schedule and export reports",
+          "Orders, customers and support tickets"
+        ],
+        "category": "Business & Operations",
+        "composerIcon": "./assets/logo.png",
+        "defaultPrompt": [
+          "What was my return rate over the last 30 days?",
+          "Which products were returned most last month?",
+          "Show my open returns that need processing"
+        ],
         "developerName": "Redo",
         "displayName": "Redo",
-        "privacyPolicyURL": "https://www.getredo.com/privacy-policy",
-        "shortDescription": "Returns, analytics and store operations for Redo merchants",
-        "termsOfServiceURL": "https://www.getredo.com/terms-conditions",
+        "logo": "./assets/logo.png",
+        "longDescription": "Redo is the returns, exchanges and post-purchase platform for Shopify and other ecommerce brands. Connect your Redo account to manage returns and answer questions about your store in plain language.\n\nProcess returns safely: find a return, review each item with you, and accept, reject, refund, restock, approve, close or reopen it. The assistant always shows the final plan and waits for your yes before changing anything.\n\nGet your numbers fast: return rate, refunds, exchanges and retained revenue for any period, your most returned products and variants, and custom reports you can save, schedule or export.\n\nYou sign in with your own Redo account, and the assistant can only see and do what your Redo user can.",
+        "privacyPolicyURL": "https://redo.com/privacy-policy",
+        "shortDescription": "Returns and analytics for Redo",
+        "supportURL": "https://help.getredo.com/en/",
+        "termsOfServiceURL": "https://redo.com/terms-and-conditions",
         "websiteURL": "https://redo.com"
+      },
+      "publication": {
+        "release_notes": "First release: connects ChatGPT to Redo's hosted MCP server, with skills for processing returns safely and answering returns analytics questions."
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "negative": [
+            {
+              "description": "General knowledge question unrelated to the store",
+              "prompt": "What is the capital of Australia?"
+            },
+            {
+              "description": "Creative writing with no store data",
+              "prompt": "Write a short poem about autumn leaves."
+            },
+            {
+              "description": "Coding help unrelated to Redo",
+              "prompt": "How do I reverse a list in Python?"
+            }
+          ],
+          "positive": [
+            {
+              "description": "Store-wide return rate for a period",
+              "expected_behavior": "States the exact date range it used (the last 30 days), reports the return rate by orders from the tool result with the counts behind it, and does not invent or estimate numbers.",
+              "prompt": "What was my return rate over the last 30 days?",
+              "tools_triggered": "get_return_analytics"
+            },
+            {
+              "description": "Most returned products",
+              "expected_behavior": "Uses the full previous calendar month and says so, lists the most returned products with units returned and return rate from the tool result, and notes that products with fewer than 10 units sold are left out.",
+              "prompt": "Which products were returned the most last month?",
+              "tools_triggered": "get_product_return_analytics"
+            },
+            {
+              "description": "Find open returns",
+              "expected_behavior": "Lists recent open returns with their order, customer and status, and offers to open one. Changes nothing.",
+              "prompt": "Show me my open returns that still need to be processed.",
+              "tools_triggered": "list_returns"
+            },
+            {
+              "description": "Process a return only after confirmation",
+              "expected_behavior": "Finds and reads the return, confirms each item and whether to restock, then sends the final plan alone and asks 'Shall I go ahead? (yes/no)'. It calls process_return only after the user answers yes to that question, then reports the return's new status.",
+              "prompt": "Accept every item on my most recent open return and restock them.",
+              "tools_triggered": "list_returns, get_return, process_return"
+            },
+            {
+              "description": "Custom analytics report",
+              "expected_behavior": "Plans a report of refunded amounts by month for the current year, shows the rows from the plan, and offers to save, schedule or export it without saving unasked.",
+              "prompt": "Make me a report of total refunds by month for this year.",
+              "tools_triggered": "analytics_query_plan, analytics_query_rows"
+            }
+          ]
+        }
       }
     }
   },
   "homepage": "https://developers.redo.com/docs/mcp-server/introduction",
   "license": "MIT",
   "name": "redo",
-  "version": "0.1.1"
+  "version": "0.1.2"
 }
