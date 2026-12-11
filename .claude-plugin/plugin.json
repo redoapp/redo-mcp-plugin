@@ -1,5 +1,8 @@
 {
-  "author": { "name": "Redo", "url": "https://redo.com" },
+  "author": {
+    "name": "Redo",
+    "url": "https://redo.com"
+  },
   "description": "Manage returns, analytics and the rest of your Redo store from Claude.",
   "displayName": "Redo",
   "homepage": "https://developers.redo.com/docs/mcp-server/introduction",
@@ -8,5 +11,15 @@
   "name": "redo",
   "privacyPolicyUrl": "https://www.getredo.com/privacy-policy",
   "termsOfServiceUrl": "https://www.getredo.com/terms-conditions",
-  "version": "0.1.1"
+  "version": "0.1.2",
+  "repository": "https://github.com/redoapp/redo-mcp-plugin",
+  "keywords": [
+    "redo",
+    "returns",
+    "exchanges",
+    "ecommerce",
+    "shopify",
+    "analytics",
+    "mcp"
+  ]
 }

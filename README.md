@@ -1,7 +1,7 @@
 # Redo plugin for AI assistants
 
 Manage returns, analytics and the rest of your [Redo](https://redo.com) store
-from Claude, ChatGPT, Codex and Cursor.
+from Claude, ChatGPT, Codex, Cursor and GitHub Copilot.
 
 The plugin connects your assistant to Redo's hosted MCP server
 (`https://mcp.getredo.com/mcp`) and adds skills: step-by-step playbooks that
@@ -27,12 +27,12 @@ same skills through its `list_skills` and `get_skill` tools.
 
 ## Files
 
-| File                                       | Read by                                       |
-| ------------------------------------------ | --------------------------------------------- |
-| `skills/<name>/SKILL.md`                   | Every host                                    |
-| `plugin.json` + `mcp.json`                 | Agent Plugins standard: ChatGPT/Codex, Cursor |
-| `.claude-plugin/plugin.json` + `.mcp.json` | Claude Code and the Claude plugin directory   |
-| `.cursor-plugin/plugin.json`               | Cursor (older layout)                         |
+| File                                       | Read by                                               |
+| ------------------------------------------ | ----------------------------------------------------- |
+| `skills/<name>/SKILL.md`                   | Every host                                            |
+| `plugin.json` + `mcp.json`                 | Agent Plugins standard: ChatGPT/Codex, GitHub Copilot |
+| `.claude-plugin/plugin.json` + `.mcp.json` | Claude Code and the Claude plugin directory           |
+| `.cursor-plugin/plugin.json`               | Cursor (reads `.mcp.json`)                            |
 
 ## Contributing
 
