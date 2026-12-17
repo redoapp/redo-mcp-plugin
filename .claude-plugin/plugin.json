@@ -9,9 +9,9 @@
   "license": "MIT",
   "mcpServers": "./.mcp.json",
   "name": "redo",
-  "privacyPolicyUrl": "https://www.getredo.com/privacy-policy",
-  "termsOfServiceUrl": "https://www.getredo.com/terms-conditions",
-  "version": "0.1.2",
+  "privacyPolicyUrl": "https://redo.com/privacy-policy",
+  "termsOfServiceUrl": "https://redo.com/terms-and-conditions",
+  "version": "0.1.3",
   "repository": "https://github.com/redoapp/redo-mcp-plugin",
   "keywords": [
     "redo",
@@ -21,5 +21,6 @@
     "shopify",
     "analytics",
     "mcp"
-  ]
+  ],
+  "supportUrl": "https://help.getredo.com/en/"
 }

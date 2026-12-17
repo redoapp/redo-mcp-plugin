@@ -2,19 +2,6 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "redo": {
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://mcp.getredo.com/authorize",
-            "tokenUrl": "https://mcp.getredo.com/token",
-            "registrationUrl": "https://mcp.getredo.com/register",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      },
       "type": "streamable-http",
       "url": "https://mcp.getredo.com/mcp"
     }
